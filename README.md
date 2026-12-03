@@ -41,7 +41,7 @@ A diffusion model learns to remove noise. During training, the prompt is sometim
 
 ![Points turn into noise, then are pulled back towards the prompt's group](results/diffusion_forward_and_reverse.gif)
 
-*Illustration. Blue points start in the prompt's group and grey points start in the other two groups. Noise mixes them, and then the reverse process pulls every point towards the prompt's group. The final cloud is slightly off: its center is at height 0.65, but the group's center is at 1.00. The animation starts from too little noise to land exactly.*
+*Illustration. Blue points start in the prompt's group and grey points start in the other two groups. The circles show where each group lives. Noise mixes the points, and the view zooms out to keep up, so the circles seem to shrink. Then the reverse process brings all the points back as one cloud in the prompt's group. The cloud's center ends at height 0.96; the group's center is at 1.00.*
 
 When sampling, the network is asked twice: once with the prompt and once without.
 
