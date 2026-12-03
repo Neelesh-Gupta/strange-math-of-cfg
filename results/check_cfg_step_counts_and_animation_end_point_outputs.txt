@@ -1,0 +1,12 @@
+1. w = 6, 8000 samples, seeds (0, 1, 2): KL to the tilted target, and mean along the prompt axis
+   ode    40 steps | KL 2.77  2.76  2.79 | mean 2.15  2.14  2.15
+   ode   250 steps | KL 2.85  2.83  2.86 | mean 2.16  2.15  2.16
+   ddim   25 steps | KL 3.31  3.29  3.31 | mean 2.20  2.19  2.20
+   ddim  250 steps | KL 2.89  2.87  2.90 | mean 2.16  2.15  2.16
+   sde    40 steps | KL 0.62  0.59  0.61 | mean 1.63  1.62  1.63
+   sde   100 steps | KL 0.45  0.47  0.46 | mean 1.55  1.56  1.56
+   sde   250 steps | KL 0.40  0.43  0.43 | mean 1.52  1.54  1.54
+   sde  1000 steps | KL 0.41  0.40  0.38 | mean 1.52  1.52  1.51
+2. Where the points end in diffusion_forward_and_reverse.gif
+   animation: height of the centre 0.65, std 0.58 (across) and 0.52 (up)
+   prompt's group: height of the centre 1.00, std 0.50 and 0.50

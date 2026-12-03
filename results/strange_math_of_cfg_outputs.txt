@@ -1,0 +1,56 @@
+== part 1
+numpy 2.3.3 | matplotlib 3.10.8 | seed 0
+
+== part 2
+implicit classifier vs finite-diff grad log p(c|x): max |diff| = 5.2e-11
+CFG eps-form vs score-form (w=3):             max |diff| = 4.4e-16
+
+== part 3
+w= 1: mean along prompt axis 1.00 | std 0.500 | mass where p(c|x) < 0.9: 0.232
+w= 3: mean along prompt axis 1.12 | std 0.447 | mass where p(c|x) < 0.9: 0.114
+w= 6: mean along prompt axis 1.18 | std 0.429 | mass where p(c|x) < 0.9: 0.060
+w=15: mean along prompt axis 1.25 | std 0.409 | mass where p(c|x) < 0.9: 0.014
+
+== part 4
+Case A, w=3: sample mean 2.984, std 0.500   (conditional is N(1, 0.5^2); CFG gives N(w*mu = 3, 0.5^2))
+Case B, w=1: ODE std 0.4982 (predicted 0.5000) | SDE std 0.5076 | tilted target std 0.5000
+Case B, w=3: ODE std 0.1247 (predicted 0.1250) | SDE std 0.2609 | tilted target std 0.3162
+Case B, w=6: ODE std 0.0157 (predicted 0.0156) | SDE std 0.1762 | tilted target std 0.2294
+
+== part 5
+w= 1: target mean 1.00 | ODE mean 0.99, std 0.504 | KL to target: ODE 0.07, DDIM 0.08, exact-sample floor 0.07
+w= 3: target mean 1.12 | ODE mean 1.65, std 0.356 | KL to target: ODE 0.96, DDIM 1.27, exact-sample floor 0.05
+w= 6: target mean 1.18 | ODE mean 2.15, std 0.316 | KL to target: ODE 2.77, DDIM 3.31, exact-sample floor 0.04
+w=15: target mean 1.25 | ODE mean 3.03, std 0.284 | KL to target: ODE 8.39, DDIM 9.23, exact-sample floor 0.04
+
+== part 6
+w = 6: KL to the tilted target p(x)^(1-w) p(x|c)^w   [target mean along prompt axis 1.18]
+  ODE  (Heun, 40 steps)              KL  2.77 | mean along prompt axis 2.15
+  DDIM (Euler, 25 steps)             KL  3.31 | mean along prompt axis 2.20
+  SDE  (Euler-Maruyama, 250 steps)   KL  0.40 | mean along prompt axis 1.52
+  exact draws from the target        KL  0.04 | mean along prompt axis 1.18
+
+== part 7
+Tweedie check, w=4: CFG in score space vs extrapolation in x0-hat space, max |diff| = 8.9e-16
+  w=   1: off-manifold distance 0.235 | class margin 0.843
+  w= 1.5: off-manifold distance 0.087 | class margin 0.901
+  w=   2: off-manifold distance 0.180 | class margin 0.931
+  w=   3: off-manifold distance 0.538 | class margin 0.961
+  w= 7.5: off-manifold distance 2.367 | class margin 0.992
+  w=  20: off-manifold distance 7.560 | class margin 0.997
+off-manifold distance is smallest at w = 1.5 (sigma = 1.0)
+
+== part 8
+KL to the TRUE conditional p(x|c)   [exact model, w=1: 0.07]
+  w=  1: weak model + CFG  1.15 | weak model + autoguidance  1.15
+  w=1.5: weak model + CFG  0.63 | weak model + autoguidance  0.59
+  w=  2: weak model + CFG  0.50 | weak model + autoguidance  0.29
+  w=2.5: weak model + CFG  0.63 | weak model + autoguidance  0.23
+  w=  3: weak model + CFG  0.90 | weak model + autoguidance  0.32
+  w=  4: weak model + CFG  1.60 | weak model + autoguidance  0.80
+  w=  6: weak model + CFG  3.18 | weak model + autoguidance  2.12
+  w=  8: weak model + CFG  4.83 | weak model + autoguidance  3.31
+best CFG: w=2 (KL 0.50) | best autoguidance: w=2.5 (KL 0.23)
+
+== part 9
+Skipped (RUN_SD=False, diffusers installed=False). On a GPU machine set RUN_SD = True to render w = [1.0, 3.0, 7.5, 20.0].

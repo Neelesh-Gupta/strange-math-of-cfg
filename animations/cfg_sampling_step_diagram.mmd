@@ -1,0 +1,34 @@
+flowchart LR
+    X["x_σ<br/>noisy sample"]:::input
+
+    subgraph NET["one network, two passes"]
+        direction TB
+        C["ε_θ(x_σ, σ, c)<br/>→ ε_cond"]:::process
+        U["ε_θ(x_σ, σ, empty prompt)<br/>→ ε_uncond"]:::process
+    end
+
+    G["ε̃ = ε_uncond<br/>+ w (ε_cond − ε_uncond)"]:::action
+    S["solver step<br/>DDIM / Heun ODE / SDE"]:::process
+    O["x_σ' (less noisy)<br/>repeat with σ ← σ'"]:::output
+
+    X --> C
+    X --> U
+    C --> G
+    U --> G
+    G ==> S
+    S --> O
+
+    H["help: boundary repulsion,<br/>error correction"]:::help
+    M["harm: mean overshoot,<br/>off-manifold extrapolation"]:::harm
+    N["ODE carries the mismatch forward;<br/>SDE noise re-corrects"]:::note
+    G -.- H
+    G -.- M
+    S -.- N
+
+    classDef input fill:#d3f9d8,stroke:#2f9e44,color:#1a1a1a
+    classDef process fill:#e5dbff,stroke:#5f3dc4,color:#1a1a1a
+    classDef action fill:#ffe8cc,stroke:#d9480f,color:#1a1a1a
+    classDef output fill:#c5f6fa,stroke:#0c8599,color:#1a1a1a
+    classDef help fill:#e7f5ff,stroke:#2a78d6,stroke-width:2px,color:#1a1a1a
+    classDef harm fill:#fff4e6,stroke:#eb6834,stroke-width:2px,color:#1a1a1a
+    classDef note fill:#f8f9fa,stroke:#868e96,stroke-dasharray:4 3,color:#1a1a1a

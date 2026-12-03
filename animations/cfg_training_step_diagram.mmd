@@ -1,0 +1,25 @@
+flowchart LR
+    D["training pair<br/>image x_0, prompt c"]:::input
+    Q{"drop the prompt?<br/>(some fraction of the time)"}:::decision
+    E["c := empty prompt ∅"]:::action
+    K["keep c"]:::action
+    A["add noise<br/>x_σ = x_0 + σ ε"]:::process
+    N["network<br/>ε_θ(x_σ, σ, c or ∅)"]:::process
+    L["loss<br/>(ε_θ − ε)²"]:::output
+    T["one set of weights learns<br/>the conditional AND the<br/>unconditional model"]:::note
+
+    D --> Q
+    Q -- yes --> E
+    Q -- no --> K
+    E --> A
+    K --> A
+    A --> N
+    N --> L
+    N -.- T
+
+    classDef input fill:#d3f9d8,stroke:#2f9e44,color:#1a1a1a
+    classDef decision fill:#ffe3e3,stroke:#c92a2a,color:#1a1a1a
+    classDef action fill:#ffe8cc,stroke:#d9480f,color:#1a1a1a
+    classDef process fill:#e5dbff,stroke:#5f3dc4,color:#1a1a1a
+    classDef output fill:#c5f6fa,stroke:#0c8599,color:#1a1a1a
+    classDef note fill:#f8f9fa,stroke:#868e96,stroke-dasharray:4 3,color:#1a1a1a
